@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- GÜNCELLENDİ: Title ve 150 karakterlik meta description eklendi -->
   <title>Elif Şeyma Kuzu | Sosyal Hizmet Öğrencisi</title>
+  <meta name="description" content="İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet öğrencisi. Kadın, çocuk ve aile refahı; insan hakları ve sosyal adalet alanlarında çalışmalar.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -169,6 +171,11 @@
       color: var(--text-muted);
       font-size: 1rem;
       text-align: justify;
+      margin-bottom: 14px;
+    }
+
+    .about-text:last-child {
+      margin-bottom: 0;
     }
 
     /* İki Sütunlu Grid */
@@ -203,6 +210,13 @@
       margin-top: 2px;
     }
 
+    /* EKLENDİ: Eğitim odak satırı stili */
+    .timeline-focus {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
     .timeline-tag {
       display: inline-block;
       margin-top: 6px;
@@ -222,7 +236,39 @@
     }
 
     .exp-list li {
-      margin-bottom: 6px;
+      margin-bottom: 8px;
+    }
+
+    .exp-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* EKLENDİ: Yetkinlik 3'lü grup düzeni (mevcut renk değişkenleriyle) */
+    .skills-groups {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .skill-group-box {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .skill-group-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skill-group-box .tags-wrap {
+      flex-direction: column;
+      gap: 8px;
     }
 
     /* Etiketler (Yetkinlik & İlgi Alanları) */
@@ -307,8 +353,23 @@
     }
 
     .contact-info strong {
+      display: block;
       color: var(--primary);
       font-size: 1.05rem;
+      margin: 4px 0 8px;
+    }
+
+    /* EKLENDİ: İletişim alt not satırları */
+    .contact-notes {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .contact-notes li {
+      margin-top: 2px;
     }
 
     .contact-actions {
@@ -361,7 +422,8 @@
     }
 
     @media (max-width: 768px) {
-      .two-col {
+      .two-col,
+      .skills-groups {
         grid-template-columns: 1fr;
       }
       header h1 {
@@ -391,6 +453,7 @@
   <header>
     <div class="hero-inner">
       <div class="avatar-circle">EŞK</div>
+      <!-- TEK H1: Ad-Soyad hiyerarşisi korundu -->
       <h1>ELİF ŞEYMA KUZU</h1>
       <p class="hero-subtitle">Sosyal Hizmet Öğrencisi</p>
       <div class="hero-badges">
@@ -402,32 +465,39 @@
   </header>
 
   <main>
-    <!-- Hakkımda -->
+    <!-- GÜNCELLENDİ: Hakkımda metni 2 paragrafa bölündü (1: kimlik + akademik yönelim, 2: kariyer hedefi + ilgi alanları + tek cümlede kişisel nitelikler) -->
     <section id="hakkimda" class="card">
       <h2 class="section-title">Hakkımda</h2>
       <p class="about-text">
-        İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet Bölümü 2. sınıf öğrencisiyim. İnsan hakları, sosyal adalet, kadın ve çocuk hakları ile dezavantajlı gruplara yönelik sosyal hizmet uygulamalarıyla ilgileniyorum. Özellikle kadın, çocuk ve aile alanında kendimi geliştirmeyi hedefliyorum. Gelecekte Adalet Bakanlığı bünyesinde sosyal çalışmacı olarak görev alarak çocuk istismarı, kadına yönelik şiddet ve aile içi sorunlar gibi alanlarda toplumsal fayda sağlamayı amaçlıyorum. Empati, etkili iletişim ve sorumluluk bilincini mesleki gelişimimin önemli parçaları olarak görüyorum.
+        İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet Bölümü 2. sınıf öğrencisiyim ve ikinci üniversite kapsamında İstanbul Üniversitesi Siyaset Bilimi ve Uluslararası İlişkiler programına devam ediyorum. Akademik çalışmalarımı insan hakları, sosyal adalet ve dezavantajlı gruplara yönelik sosyal hizmet uygulamaları ekseninde sürdürüyorum.
+      </p>
+      <p class="about-text">
+        Kadın, çocuk ve aile refahı alanlarında uzmanlaşarak gelecekte Adalet Bakanlığı bünyesinde sosyal çalışmacı olarak görev almayı; çocuk istismarı, kadına yönelik şiddet ve aile içi sorunların çözümüne yönelik çalışmalarla toplumsal fayda sağlamayı hedefliyorum. Mesleki gelişim sürecimde empati, etkili iletişim ve sorumluluk bilincini temel çalışma ilkeleri olarak benimsiyorum.
       </p>
     </section>
 
     <!-- Eğitim ve Deneyim -->
     <div class="two-col">
+      <!-- GÜNCELLENDİ: Her okul için metinden türetilmiş 1 satırlık odak cümlesi eklendi -->
       <section id="egitim" class="card">
         <h2 class="section-title">Eğitim Bilgileri</h2>
         
         <div class="timeline-item">
           <h3>İstanbul Sabahattin Zaim Üniversitesi</h3>
           <div class="timeline-sub">Sosyal Hizmet – Lisans</div>
+          <p class="timeline-focus">Sosyal hizmet uygulamaları ve dezavantajlı gruplara yönelik destek çalışmaları odaklı.</p>
           <span class="timeline-tag">2. Sınıf</span>
         </div>
 
         <div class="timeline-item">
           <h3>İstanbul Üniversitesi</h3>
           <div class="timeline-sub">Siyaset Bilimi ve Uluslararası İlişkiler</div>
+          <p class="timeline-focus">İnsan hakları, sosyal adalet ve toplumsal kurumlar odağında ikinci üniversite eğitimi.</p>
           <span class="timeline-tag">İkinci Üniversite</span>
         </div>
       </section>
 
+      <!-- GÜNCELLENDİ: Kurum + rol + geçmiş zamanlı ve eylem odaklı 2 maddeye indirildi (tarih verisi orijinalde olmadığı için eklenmedi) -->
       <section id="deneyim" class="card">
         <h2 class="section-title">Staj ve Gönüllülük Deneyimi</h2>
         
@@ -435,28 +505,43 @@
           <h3>İstanbul Büyükşehir Belediyesi – Kadın ve Aile Şube Müdürlüğü</h3>
           <div class="timeline-sub">İSADEM | Gönüllülük Deneyimi</div>
           <ul class="exp-list">
-            <li>Kadın ve ailelere yönelik sosyal destek çalışmalarını gözlemleme.</li>
-            <li>Sosyal hizmet uygulamaları ve kurum faaliyetleri hakkında bilgi edinme.</li>
-            <li>Toplumsal sorunlar ve dezavantajlı grupların ihtiyaçları konusunda farkındalık kazanma.</li>
-            <li>Kurumsal çalışma ortamını ve sosyal hizmet alanındaki uygulamaları tanıma.</li>
+            <li>Kadın ve ailelere yönelik sosyal destek çalışmalarını ve kurumsal sosyal hizmet uygulamalarını yerinde gözlemledim.</li>
+            <li>Toplumsal sorunlar ve dezavantajlı grupların ihtiyaçları konusunda saha farkındalığı ve kurumsal çalışma deneyimi geliştirdim.</li>
           </ul>
         </div>
       </section>
     </div>
 
-    <!-- Yetkinlikler -->
+    <!-- GÜNCELLENDİ: Yetkinlikler 3 gruba ayrıldı, yalnızca mevcut metindeki ifadelerden türetilen en fazla 3'er madde kullanıldı -->
     <section id="yetkinlikler" class="card">
       <h2 class="section-title">Yetkinlikler</h2>
-      <div class="tags-wrap">
-        <span class="skill-tag">Empati ve Aktif Dinleme</span>
-        <span class="skill-tag">Etkili İletişim</span>
-        <span class="skill-tag">Gözlem ve Analiz Becerisi</span>
-        <span class="skill-tag">Takım Çalışmasına Yatkınlık</span>
-        <span class="skill-tag">Sorumluluk Sahibi Olma</span>
-        <span class="skill-tag">Araştırma ve Öğrenmeye Açıklık</span>
-        <span class="skill-tag">Problem Çözme</span>
-        <span class="skill-tag">Yaratıcı Düşünme</span>
-        <span class="skill-tag">Organizasyon ve Planlama</span>
+      <div class="skills-groups">
+        <div class="skill-group-box">
+          <h3 class="skill-group-title">Mesleki</h3>
+          <div class="tags-wrap">
+            <span class="skill-tag">Gözlem ve analiz becerisi</span>
+            <span class="skill-tag">Araştırma ve öğrenmeye açıklık</span>
+            <span class="skill-tag">Organizasyon ve planlama</span>
+          </div>
+        </div>
+
+        <div class="skill-group-box">
+          <h3 class="skill-group-title">Kişisel</h3>
+          <div class="tags-wrap">
+            <span class="skill-tag">Empati ve aktif dinleme</span>
+            <span class="skill-tag">Etkili iletişim</span>
+            <span class="skill-tag">Sorumluluk sahibi olma</span>
+          </div>
+        </div>
+
+        <div class="skill-group-box">
+          <h3 class="skill-group-title">Çalışma Yaklaşımı</h3>
+          <div class="tags-wrap">
+            <span class="skill-tag">Takım çalışmasına yatkınlık</span>
+            <span class="skill-tag">Problem çözme</span>
+            <span class="skill-tag">Yaratıcı düşünme</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -474,24 +559,30 @@
         </div>
       </section>
 
+      <!-- GÜNCELLENDİ: İlgi alanları metinden türetilen 5 kısa etikete indirildi -->
       <section id="ilgi-alanlari" class="card">
         <h2 class="section-title">İlgi Alanları</h2>
         <div class="tags-wrap">
-          <span class="interest-tag">Kadın ve Çocuk Hakları</span>
-          <span class="interest-tag">Sosyal Sorumluluk Projeleri</span>
-          <span class="interest-tag">Psikoloji ve İnsan Davranışları</span>
+          <span class="interest-tag">Kadın hakları</span>
+          <span class="interest-tag">Çocuk hakları</span>
+          <span class="interest-tag">Sosyal sorumluluk projeleri</span>
+          <span class="interest-tag">Psikoloji ve insan davranışları</span>
           <span class="interest-tag">Çizim</span>
         </div>
       </section>
     </div>
 
-    <!-- İletişim -->
+    <!-- GÜNCELLENDİ: E-posta altına istenen iki bilgilendirme satırı eklendi -->
     <section id="iletisim" class="card">
       <h2 class="section-title">İletişim</h2>
       <div class="contact-box">
         <div class="contact-info">
           <p>Mesleki projeler, gönüllülük çalışmaları ve iletişim için:</p>
           <strong>elifseymakuzu52@gmail.com</strong>
+          <ul class="contact-notes">
+            <li>CV talep edebilirsiniz.</li>
+            <li>Gönüllülük ve staj iş birliklerine açığım.</li>
+          </ul>
         </div>
         <div class="contact-actions">
           <a href="mailto:elifseymakuzu52@gmail.com" class="btn btn-primary">E-posta Gönder</a>
