@@ -1,1 +1,500 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elif Şeyma Kuzu | Sosyal Hizmet Öğrencisi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #7c2d36;
+      --primary-light: #fdf2f3;
+      --accent: #b45309;
+      --bg: #faf9f6;
+      --card: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --border: #e5e7eb;
+    }
 
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    /* Üst Navigasyon */
+    nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Hero Alanı */
+    header {
+      background: linear-gradient(135deg, #5c1f26 0%, #88333d 100%);
+      color: #ffffff;
+      padding: 64px 24px;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .avatar-circle {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      border: 2px solid rgba(255, 255, 255, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: #fce7e9;
+      margin-bottom: 22px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    /* Ana İçerik */
+    main {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      color: var(--primary);
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--primary-light);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .about-text {
+      color: var(--text-muted);
+      font-size: 1rem;
+      text-align: justify;
+    }
+
+    /* İki Sütunlu Grid */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    /* Eğitim & Deneyim Öğeleri */
+    .timeline-item {
+      position: relative;
+      padding-left: 18px;
+      border-left: 3px solid var(--primary);
+      margin-bottom: 22px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-item h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .timeline-sub {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    .timeline-tag {
+      display: inline-block;
+      margin-top: 6px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .exp-list {
+      margin-top: 12px;
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .exp-list li {
+      margin-bottom: 6px;
+    }
+
+    /* Etiketler (Yetkinlik & İlgi Alanları) */
+    .tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-tag {
+      background: #f3f4f6;
+      color: #1f2937;
+      border: 1px solid #e5e7eb;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .skill-tag:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .interest-tag {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* Dil Kartları */
+    .lang-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: #f9fafb;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .lang-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .lang-name {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .lang-level {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    /* İletişim Kutusu */
+    .contact-box {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      background: var(--primary-light);
+      border: 1px solid #f5c2c7;
+      padding: 20px 24px;
+      border-radius: 10px;
+    }
+
+    .contact-info p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .contact-info strong {
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+
+    .contact-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      margin-top: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+      header h1 {
+        font-size: 1.9rem;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-container">
+      <a href="#" class="nav-logo">Elif Şeyma Kuzu</a>
+      <ul class="nav-links">
+        <li><a href="#hakkimda">Hakkımda</a></li>
+        <li><a href="#egitim">Eğitim</a></li>
+        <li><a href="#deneyim">Deneyim</a></li>
+        <li><a href="#yetkinlikler">Yetkinlikler</a></li>
+        <li><a href="#iletisim">İletişim</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header>
+    <div class="hero-inner">
+      <div class="avatar-circle">EŞK</div>
+      <h1>ELİF ŞEYMA KUZU</h1>
+      <p class="hero-subtitle">Sosyal Hizmet Öğrencisi</p>
+      <div class="hero-badges">
+        <span class="badge">İnsan Hakları &amp; Sosyal Adalet</span>
+        <span class="badge">Kadın, Çocuk ve Aile Refahı</span>
+        <span class="badge">İstanbul Sabahattin Zaim Üniversitesi</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hakkımda -->
+    <section id="hakkimda" class="card">
+      <h2 class="section-title">Hakkımda</h2>
+      <p class="about-text">
+        İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet Bölümü 2. sınıf öğrencisiyim. İnsan hakları, sosyal adalet, kadın ve çocuk hakları ile dezavantajlı gruplara yönelik sosyal hizmet uygulamalarıyla ilgileniyorum. Özellikle kadın, çocuk ve aile alanında kendimi geliştirmeyi hedefliyorum. Gelecekte Adalet Bakanlığı bünyesinde sosyal çalışmacı olarak görev alarak çocuk istismarı, kadına yönelik şiddet ve aile içi sorunlar gibi alanlarda toplumsal fayda sağlamayı amaçlıyorum. Empati, etkili iletişim ve sorumluluk bilincini mesleki gelişimimin önemli parçaları olarak görüyorum.
+      </p>
+    </section>
+
+    <!-- Eğitim ve Deneyim -->
+    <div class="two-col">
+      <section id="egitim" class="card">
+        <h2 class="section-title">Eğitim Bilgileri</h2>
+        
+        <div class="timeline-item">
+          <h3>İstanbul Sabahattin Zaim Üniversitesi</h3>
+          <div class="timeline-sub">Sosyal Hizmet – Lisans</div>
+          <span class="timeline-tag">2. Sınıf</span>
+        </div>
+
+        <div class="timeline-item">
+          <h3>İstanbul Üniversitesi</h3>
+          <div class="timeline-sub">Siyaset Bilimi ve Uluslararası İlişkiler</div>
+          <span class="timeline-tag">İkinci Üniversite</span>
+        </div>
+      </section>
+
+      <section id="deneyim" class="card">
+        <h2 class="section-title">Staj ve Gönüllülük Deneyimi</h2>
+        
+        <div class="timeline-item">
+          <h3>İstanbul Büyükşehir Belediyesi – Kadın ve Aile Şube Müdürlüğü</h3>
+          <div class="timeline-sub">İSADEM | Gönüllülük Deneyimi</div>
+          <ul class="exp-list">
+            <li>Kadın ve ailelere yönelik sosyal destek çalışmalarını gözlemleme.</li>
+            <li>Sosyal hizmet uygulamaları ve kurum faaliyetleri hakkında bilgi edinme.</li>
+            <li>Toplumsal sorunlar ve dezavantajlı grupların ihtiyaçları konusunda farkındalık kazanma.</li>
+            <li>Kurumsal çalışma ortamını ve sosyal hizmet alanındaki uygulamaları tanıma.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- Yetkinlikler -->
+    <section id="yetkinlikler" class="card">
+      <h2 class="section-title">Yetkinlikler</h2>
+      <div class="tags-wrap">
+        <span class="skill-tag">Empati ve Aktif Dinleme</span>
+        <span class="skill-tag">Etkili İletişim</span>
+        <span class="skill-tag">Gözlem ve Analiz Becerisi</span>
+        <span class="skill-tag">Takım Çalışmasına Yatkınlık</span>
+        <span class="skill-tag">Sorumluluk Sahibi Olma</span>
+        <span class="skill-tag">Araştırma ve Öğrenmeye Açıklık</span>
+        <span class="skill-tag">Problem Çözme</span>
+        <span class="skill-tag">Yaratıcı Düşünme</span>
+        <span class="skill-tag">Organizasyon ve Planlama</span>
+      </div>
+    </section>
+
+    <!-- Dil Bilgisi ve İlgi Alanları -->
+    <div class="two-col">
+      <section id="diller" class="card">
+        <h2 class="section-title">Dil Bilgisi</h2>
+        <div class="lang-item">
+          <span class="lang-name">İngilizce</span>
+          <span class="lang-level">Başlangıç (A1)</span>
+        </div>
+        <div class="lang-item">
+          <span class="lang-name">Arapça</span>
+          <span class="lang-level">Başlangıç</span>
+        </div>
+      </section>
+
+      <section id="ilgi-alanlari" class="card">
+        <h2 class="section-title">İlgi Alanları</h2>
+        <div class="tags-wrap">
+          <span class="interest-tag">Kadın ve Çocuk Hakları</span>
+          <span class="interest-tag">Sosyal Sorumluluk Projeleri</span>
+          <span class="interest-tag">Psikoloji ve İnsan Davranışları</span>
+          <span class="interest-tag">Çizim</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- İletişim -->
+    <section id="iletisim" class="card">
+      <h2 class="section-title">İletişim</h2>
+      <div class="contact-box">
+        <div class="contact-info">
+          <p>Mesleki projeler, gönüllülük çalışmaları ve iletişim için:</p>
+          <strong>elifseymakuzu52@gmail.com</strong>
+        </div>
+        <div class="contact-actions">
+          <a href="mailto:elifseymakuzu52@gmail.com" class="btn btn-primary">E-posta Gönder</a>
+          <a href="https://github.com/elifseymakuzu" target="_blank" class="btn btn-outline">GitHub Profili</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Elif Şeyma Kuzu • Kişisel Özgeçmiş Web Sayfası</p>
+  </footer>
+
+</body>
+</html>
